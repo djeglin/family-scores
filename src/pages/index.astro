@@ -1,16 +1,47 @@
 ---
-
+import CountersGroup from "../components/CountersGroup.vue";
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>New Year House of Games – Score Tracker</title>
+    </head>
+    <body>
+        <img src="/biglogo.png" alt="House of Games logo" />
+        <h1><span>New Year’s</span> House of Games</h1>
+        <CountersGroup client:load />
+    </body>
 </html>
+
+<style is:global>
+    :root {
+        --red: #e30614;
+    }
+</style>
+<style>
+    body {
+        background: var(--red);
+        font-family: helvetica, Arial, sans-serif;
+        color: white;
+    }
+
+    img {
+        display: block;
+        width: 10rem;
+        margin: 0 auto 1rem;
+    }
+
+    h1 {
+        text-align: center;
+        text-transform: uppercase;
+    }
+    h1 span {
+        display: block;
+        font-size: 1.5rem;
+        text-transform: none;
+    }
+</style>
