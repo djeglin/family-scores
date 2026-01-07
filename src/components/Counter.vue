@@ -44,3 +44,41 @@ async function update(data) {
         </div>
     </div>
 </template>
+
+<style>
+div {
+    text-align: center;
+}
+
+h2 {
+    text-transform: capitalize;
+}
+
+strong {
+    display: grid;
+    padding: 2rem;
+    aspect-ratio: 16/9;
+    background: white;
+    color: var(--red);
+    place-items: center;
+    font-size: 3rem;
+}
+
+.actions {
+    margin-top: 1rem;
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    font-size: 1.5rem;
+    transition: all 0.25s ease-out;
+
+    &:hover {
+        background: white;
+        color: red;
+    }
+}
+</style>
