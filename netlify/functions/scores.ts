@@ -5,7 +5,6 @@ const store = getStore({ name: "scores" });
 
 export default async (req: Request, context: Context) => {
   const { method } = req;
-  const body = await req.json();
 
   // CORS preflight
   if (method === "OPTIONS") {
@@ -30,7 +29,7 @@ export default async (req: Request, context: Context) => {
         response = await handleDelete();
         break;
       case "POST":
-        const data = body;
+        const data = await req.json();
         response = await handlePost(data);
         break;
       default:
