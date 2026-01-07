@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 import type { Context } from "@netlify/functions";
 
-const store = getStore({ name: "scores" });
+const store = getStore({ name: "scores", consistency: "strong" });
 
 export default async (req: Request, context: Context) => {
   const { method } = req;
