@@ -3,14 +3,9 @@ import type { Context } from "@netlify/functions";
 
 const store = getStore({ name: "scores" });
 
-const defaults = new Map();
-defaults.set("dad", "2");
-defaults.set("mum", "4");
-defaults.set("david", "14");
-defaults.set("nic", "13");
-
 export default async (req: Request, context: Context) => {
-  const { method, body } = req;
+  const { method } = req;
+  const body = await req.json();
 
   // CORS preflight
   if (method === "OPTIONS") {
@@ -35,7 +30,8 @@ export default async (req: Request, context: Context) => {
         response = await handleDelete();
         break;
       case "POST":
-        response = await handlePost(body);
+        const data = body;
+        response = await handlePost(data);
         break;
       default:
         return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405 });
@@ -73,16 +69,16 @@ async function handleGet() {
 }
 
 async function handleDelete() {
-  store.set("dad", "0");
-  store.set("mum", "0");
-  store.set("david", "0");
-  store.set("nic", "0");
+  await store.set("dad", "0");
+  await store.set("mum", "0");
+  await store.set("david", "0");
+  await store.set("nic", "0");
 
   return await handleGet();
 }
 
 async function handlePost(data) {
   const { name, score } = data;
-  store.set(name, String(score));
+  await store.set(name, String(score));
   return { name, score };
 }

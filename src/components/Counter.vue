@@ -19,7 +19,6 @@ function decrease() {
 async function update(data) {
     try {
         const path = "/.netlify/functions/scores";
-        console.log(data);
         const response = await fetch(path, {
             method: "POST",
             headers: {
