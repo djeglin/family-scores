@@ -29,6 +29,25 @@ import CountersGroup from "../components/CountersGroup.vue";
         color: white;
     }
 
+    body::after {
+        --width: 55%;
+        content: "";
+        display: block;
+        width: var(--width);
+        aspect-ratio: 1/1;
+        position: fixed;
+        top: 50vh;
+        left: 50vw;
+        margin: calc(var(--width) / 2 * -1) calc(var(--width) / 2 * -1) 0;
+        rotate: 45deg;
+        background: var(--red);
+        box-shadow:
+            0 0 2rem rgba(0, 0, 0, 0.25),
+            0 0 1px 5rem var(--red),
+            0 0 2rem 5rem rgba(0, 0, 0, 0.25);
+        z-index: -1;
+    }
+
     img {
         display: block;
         width: 10rem;
