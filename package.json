@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "netlify": "netlify"
   },
   "dependencies": {
     "@astrojs/netlify": "^6.6.3",
@@ -15,9 +16,16 @@
     "@netlify/blobs": "^10.5.0",
     "@netlify/functions": "^5.1.2",
     "astro": "^5.16.6",
+    "pusher": "^5.3.2",
+    "pusher-js": "^8.4.0",
     "stylus": "^0.64.0",
     "svelte": "^5.46.1",
     "typescript": "^5.9.3",
     "vue": "^3.5.26"
-  }
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "netlify-cli": "^24.0.1"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
